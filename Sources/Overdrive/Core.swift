@@ -109,10 +109,6 @@ enum Shell {
                  completion: completion)
     }
 
-    /// Escapes a string for a quoted AppleScript literal (used only for fixed, known values).
-    static func quoted(_ s: String) -> String {
-        "\"" + s.replacingOccurrences(of: "\\", with: "\\\\").replacingOccurrences(of: "\"", with: "\\\"") + "\""
-    }
 }
 
 // MARK: - Permissions
@@ -266,9 +262,6 @@ enum AX {
         return CGRect(origin: origin, size: size)
     }
 
-    static func press(_ element: AXUIElement) {
-        AXUIElementPerformAction(element, kAXPressAction as CFString)
-    }
 }
 
 // MARK: - Screen geometry

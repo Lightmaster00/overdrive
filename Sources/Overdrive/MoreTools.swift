@@ -506,8 +506,6 @@ enum DisplayTools {
     private static let blueLight = client("CBBlueLightClient")
     private static let trueToneClient = client("CBTrueToneClient")
 
-    static var nightShiftAvailable: Bool { blueLight != nil }
-
     static var nightShiftOn: Bool {
         guard let blueLight else { return false }
         let sel = NSSelectorFromString("getBlueLightStatus:")
