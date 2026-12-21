@@ -33,9 +33,15 @@ enum PaletteSearch {
     }
 
     static func rank(_ entries: [Entry], query: String) -> [Entry] {
-        entries.compactMap { e in score(e, query: query).map { (e, $0) } }
-            .sorted { $0.1 != $1.1 ? $0.1 > $1.1 : $0.0.title.localizedStandardCompare($1.0.title) == .orderedAscending }
-            .map(\.0)
+        var scored: [(entry: Entry, score: Int)] = []
+        for entry in entries {
+            if let value = score(entry, query: query) { scored.append((entry, value)) }
+        }
+        scored.sort { a, b in
+            if a.score != b.score { return a.score > b.score }
+            return a.entry.title.localizedStandardCompare(b.entry.title) == .orderedAscending
+        }
+        return scored.map { $0.entry }
     }
 
     private static func isSubsequence(_ needle: String, of haystack: String) -> Bool {
