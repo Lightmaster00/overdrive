@@ -1,5 +1,12 @@
 # Changelog
 
+
+## Unreleased
+
+- New: **command palette** (⌃⌥⌘Space, or the menu). Type a few letters of any tool or app shortcut
+  and press Return: actions run, tweaks turn on or off. Accents and word order don't matter.
+- New: **settings file** (Settings › General). Export which tools are on, their options and your
+  shortcuts to a `.overdrive` file, and import it on another Mac.
 ## 1.1.1
 
 - Fixed a crash when opening the menu: the quick tiles read some states (hidden files…) by running a command, which must not happen while the menu is being drawn. They are now read just before.

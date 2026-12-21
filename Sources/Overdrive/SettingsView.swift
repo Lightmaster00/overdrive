@@ -324,6 +324,13 @@ private struct GeneralPage: View {
                     launchAtLogin = SMAppService.mainApp.status == .enabled
                 }))
                 DefaultBrowserRow()
+                LabeledContent(S.paletteMenu) { ShortcutRecorder(id: CommandPalette.shortcutID) }
+                LabeledContent(S.configTitle) {
+                    HStack {
+                        Button(S.configExport) { ConfigFile.exportWithPanel() }
+                        Button(S.configImport) { ConfigFile.importWithPanel() }
+                    }
+                }
             }
             Section(S.updates) {
                 Toggle(S.autoCheckUpdates, isOn: Binding(get: { autoUpdates }, set: { autoUpdates = $0; Prefs.autoCheckUpdates = $0 }))

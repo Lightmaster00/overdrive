@@ -98,7 +98,10 @@ enum ShortcutStore {
     private static func key(_ id: String) -> String { "shortcut.\(id)" }
 
     /// Default shortcuts, by tool identifier (few, to avoid conflicts with other apps).
-    static var defaults: [String: KeyCombo] = [:]
+    static var defaults: [String: KeyCombo] = [
+        // ⌃⌥⌘Space: free on a new Mac (⌃Space and ⌃⌥Space switch input sources, ⌃⌘Space opens the emoji).
+        CommandPalette.shortcutID: KeyCombo(keyCode: kVK_Space, modifiers: controlKey | optionKey | cmdKey),
+    ]
 
     static func combo(for id: String) -> KeyCombo? {
         guard let stored = UserDefaults.standard.string(forKey: key(id)) else { return defaults[id] }
