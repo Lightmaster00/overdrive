@@ -64,6 +64,14 @@ enum S {
         default: return tr("\(n) enhancements on", "\(n) améliorations actives", "\(n) mejoras activas", "\(n) Verbesserungen aktiv", "\(n) 件の機能拡張が有効")
         }
     }
+    static var paletteMenu: String { tr("Command Palette…", "Palette de commandes…", "Paleta de comandos…", "Befehlspalette …", "コマンドパレット…") }
+    static var paletteSearch: String { tr("Type a tool or an app…", "Tapez un outil ou une app…", "Escribe una herramienta o una app…", "Werkzeug oder App eingeben …", "ツールやアプリを入力…") }
+    static var paletteNothing: String { tr("Nothing matches", "Aucun résultat", "Sin resultados", "Keine Treffer", "該当なし") }
+    static var configTitle: String { tr("Settings file", "Fichier de réglages", "Archivo de ajustes", "Einstellungsdatei", "設定ファイル") }
+    static var configExport: String { tr("Export…", "Exporter…", "Exportar…", "Exportieren …", "書き出す…") }
+    static var configImport: String { tr("Import…", "Importer…", "Importar…", "Importieren …", "読み込む…") }
+    static var configImported: String { tr("Settings imported", "Réglages importés", "Ajustes importados", "Einstellungen importiert", "設定を読み込みました") }
+    static var configError: String { tr("These settings could not be read or saved.", "Ces réglages n'ont pas pu être lus ou enregistrés.", "No se pudieron leer ni guardar estos ajustes.", "Diese Einstellungen konnten nicht gelesen oder gesichert werden.", "設定を読み込めないか保存できませんでした。") }
     static var settingsMenu: String { tr("Settings…", "Réglages…", "Ajustes…", "Einstellungen …", "設定…") }
     static var general: String { tr("General", "Général", "General", "Allgemein", "一般") }
     static var tools: String { tr("Tools", "Outils", "Herramientas", "Werkzeuge", "ツール") }

@@ -141,6 +141,20 @@ final class ToolManager: ObservableObject {
         registerShortcuts()
     }
 
+    /// After the settings were replaced (imported): each tweak follows its new state, shortcuts again.
+    func reloadFromPrefs() {
+        for tool in tools where tool.kind == .tweak {
+            if isOn(tool) {
+                if running.contains(tool.id) { stopTweak(tool) }
+                startTweak(tool)
+            } else {
+                stopTweak(tool)
+            }
+        }
+        NotificationCenter.default.post(name: ShortcutStore.didChange, object: nil)
+        changed()
+    }
+
     /// When Overdrive quits: undo what only works while it runs (Hyper key…), keep system settings.
     func stopAll() {
         for tool in tools where running.contains(tool.id) && !tool.persistent { stopTweak(tool) }
@@ -204,6 +218,12 @@ final class ToolManager: ObservableObject {
             }) {
                 hotKeyIDs.append(id)
             }
+        }
+        if let combo = ShortcutStore.combo(for: CommandPalette.shortcutID),
+           let id = HotKeyCenter.shared.register(keyCode: combo.keyCode, modifiers: combo.modifiers, handler: {
+               CommandPalette.shared.toggle()
+           }) {
+            hotKeyIDs.append(id)
         }
         for launcher in AppLaunchers.all {
             guard let combo = ShortcutStore.combo(for: launcher.shortcutID) else { continue }

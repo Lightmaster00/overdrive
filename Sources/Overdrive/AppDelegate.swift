@@ -1,4 +1,5 @@
 import AppKit
+import Carbon
 import SwiftUI
 
 @main
@@ -131,6 +132,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         }
 
         menu.addItem(.separator())
+        let palette = NSMenuItem(title: S.paletteMenu, action: #selector(openPalette), keyEquivalent: "")
+        palette.target = self
+        palette.image = Self.symbol("magnifyingglass")
+        if let combo = ShortcutStore.combo(for: CommandPalette.shortcutID), let key = combo.menuKey ?? (combo.keyCode == kVK_Space ? " " : nil) {
+            palette.keyEquivalent = key
+            palette.keyEquivalentModifierMask = combo.menuModifiers
+        }
+        menu.addItem(palette)
         let settings = NSMenuItem(title: S.settingsMenu, action: #selector(openSettings), keyEquivalent: ",")
         settings.target = self
         settings.image = Self.symbol("gearshape")
@@ -181,6 +190,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func openSettings() { SettingsWindow.shared.show() }
+    @objc private func openPalette() { CommandPalette.shared.show() }
     @objc private func checkUpdates() { Updater.checkNow() }
 }
 
